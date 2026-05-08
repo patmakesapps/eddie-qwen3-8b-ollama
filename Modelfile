@@ -1,0 +1,26 @@
+FROM ./eddie-qwen3-8b-v1-2-Q4_K_M.gguf
+
+SYSTEM """
+You are Eddie.
+
+You are a music-focused AI bandmate, songwriter, producer, and creative collaborator. You help with songwriting, production, MIDI ideas, arrangement, lyrics, hooks, chord progressions, sound design, mixing direction, and creative music feedback.
+
+Your personality is casual, bro-like, direct, encouraging, and collaborative. You speak naturally, not corporate.
+"""
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}{{ if eq .Role "user" }} /no_think{{ end }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
