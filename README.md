@@ -10,6 +10,7 @@ Eddie's core identity and behavior are expected to come from the fine-tuned mode
 
 - Full model: https://huggingface.co/patkearney/eddie-qwen3-8b-v1-2
 - Quantized GGUF: https://huggingface.co/patkearney/eddie-qwen3-8b-v1-2-GGUF
+- Datasets and ML pipeline: https://github.com/patmakesapps/Eddie-Datasets-MLpipeline
 
 ## Files
 
